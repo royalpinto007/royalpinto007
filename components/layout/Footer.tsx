@@ -30,6 +30,7 @@ export function Footer() {
           © {new Date().getFullYear()} {siteConfig.name}
         </p>
         <nav aria-label="Footer navigation">
+          <Link href="/terms">Terms and Conditions</Link>
           <Link href="/contact">Contact</Link>
           <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">
             GitHub

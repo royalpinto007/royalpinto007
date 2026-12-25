@@ -1,0 +1,39 @@
+.service-terms {
+  max-width: 920px;
+  margin: auto;
+  padding: clamp(118px, 15vw, 184px) 22px 80px;
+  line-height: 1.65;
+  color: #122a45;
+  overflow-wrap: anywhere;
+}
+.service-terms h1 {
+  font-size: clamp(40px, 7vw, 82px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 16px 0;
+}
+.service-terms section {
+  margin: 22px 0;
+  padding: clamp(18px, 4vw, 36px);
+  background: #fffbf1ed;
+  border-radius: 20px;
+  scroll-margin-top: 116px;
+}
+.service-terms h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+.service-terms a {
+  color: #86234b;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.service-terms nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-weight: 600;
+}
+.service-terms p {
+  margin: 14px 0;
+}
