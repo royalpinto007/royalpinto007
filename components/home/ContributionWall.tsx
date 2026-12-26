@@ -40,7 +40,7 @@ export function ContributionWall({ year }: { year: number }) {
       started = true;
       setFailed(false);
       try {
-        const response = await fetch(`https://assets.royalpinto007.com/wall${year}.svg`, { signal: abort.signal });
+        const response = await fetch(`https://assets.royalpinto007.com/wall${year}.svg`, { signal: abort.signal, cache: "no-store" });
         if (!response.ok) throw new Error("Calendar unavailable");
         const body = await response.text();
         if (!body.startsWith("<svg") || !body.includes('class="wall-svg"'))

@@ -49,3 +49,9 @@ The [games collection](https://royalpinto007.com/projects/games/) lists each gam
 3. Replace `README.md`, and update `lib/seo.ts`, `public/llms.txt` and `public/robots.txt` with your domain.
 
 The code is MIT licensed. My content, portrait, film and artwork are not. See [LICENSE](LICENSE).
+
+## GitHub contribution calendar
+
+[Weekly GitHub calendar](https://github.com/royalpinto007/royalpinto007/actions/workflows/contributions.yml) runs on Mondays at 01:00 UTC (06:30 IST). Run it manually on main to refresh sooner. It queries GitHub with the built-in Actions token, checks daily coverage and totals, then publishes the SVG and totals to R2. The first refresh of a new year also finishes the preceding year. A lower total stops publication for manual review.
+
+Use `node scripts/refresh-contributions.mjs` with an authenticated GitHub CLI for a read-only check. Publishing also requires the AWS CLI and a dedicated R2 credential for the portfolio bucket. The workflow reads `CALENDAR_R2_KEY_ID`, `CALENDAR_R2_SECRET` and `CALENDAR_R2_ENDPOINT` from Actions secrets. The page refreshes its build-time totals in the browser, so a weekly update needs no site deployment.

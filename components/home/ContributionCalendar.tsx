@@ -126,13 +126,42 @@ function YearPicker({
 
 /** The GitHub calendar with a year picker; opens on the latest year and months. */
 export function ContributionCalendar({
-  years,
+  years: initialYears,
   profile,
 }: {
   years: YearTotal[];
   profile: string;
 }) {
-  const [year, setYear] = useState(years[0].year);
+  const [years, setYears] = useState(initialYears);
+  const [selection, setYear] = useState<number | null>(null);
+  const year = selection ?? years[0].year;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("https://assets.royalpinto007.com/content/contributions.json", {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const { years: next } = await response.json();
+        if (
+          Array.isArray(next) &&
+          next.length >= initialYears.length &&
+          next.every((row, i) =>
+            Number.isInteger(row.year) && row.year >= 2008 && row.year <= 9999 &&
+            Number.isSafeInteger(row.total) && row.total >= 0 &&
+            (i === 0 || row.year < next[i - 1].year)
+          ) &&
+          initialYears.every((old) => next.some((row) => row.year === old.year))
+        ) setYears(next);
+      })
+      .catch(() => {
+        // Keep the last build's snapshot when the asset host is unavailable.
+      });
+    return () => controller.abort();
+  }, [initialYears]);
+
   const total = years.find((y) => y.year === year)?.total ?? 0;
   return (
     <div className="contribution-block">
