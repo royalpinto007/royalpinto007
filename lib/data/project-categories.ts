@@ -5,7 +5,7 @@ import categories from "@/content/categories.json";
 // Display order on Projects comes from content/categories.json.
 export const projectCategories = categories;
 export type ProjectCategory = string;
-const browser = new Set([
+const archivedExtensions = new Set([
   "pagefold",
   "stowlane",
   "glasswing",
@@ -40,6 +40,7 @@ const resources = new Set(
 export function categoryFor(
   project: (typeof siteConfig.projects)[number],
 ): ProjectCategory | null {
+  if (archivedExtensions.has(project.id)) return null;
   if (resources.has(project.id)) return "resources";
   if (archivedAgentPostmortem.has(project.id)) return null;
   if (systems.has(project.id)) return "open-source";
@@ -48,7 +49,6 @@ export function categoryFor(
   if (project.section === "Games") return "games";
   if (project.section === "Productivity Apps") return "apps";
   if (project.section === "Solana & Web3") return "web3";
-  if (browser.has(project.id)) return "apps";
   if (project.id === "water") return "apps";
   if (
     /npmjs.com|pypi.org/.test(project.liveUrl) ||

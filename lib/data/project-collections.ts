@@ -150,29 +150,9 @@ export const projectCollections: ProjectCollection[] =
                 ids: items
                   .filter(
                     (p) =>
-                      ![
-                        ...productIds,
-                        "stoccoin",
-                        "pagefold",
-                        "stowlane",
-                        "glasswing",
-                        "bellrope",
-                        "cribsheet",
-                        "water",
-                      ].includes(p.id),
+                      ![...productIds, "stoccoin", "water"].includes(p.id),
                   )
                   .map((p) => p.id),
-              },
-              {
-                id: "browser-extensions",
-                title: "Browser extensions",
-                ids: [
-                  "pagefold",
-                  "stowlane",
-                  "glasswing",
-                  "bellrope",
-                  "cribsheet",
-                ],
               },
               { id: "for-fun", title: "For fun & learning", ids: ["water", "stoccoin"] },
             ]
