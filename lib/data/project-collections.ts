@@ -46,6 +46,14 @@ export type ProjectCollection = {
 const destination = (url: string | undefined) =>
   url && url !== "#" ? url : undefined;
 
+const featuredProducts = ["agentpostmortem", "signalizeai", "aashinyra"];
+const productIds = [
+  ...featuredProducts,
+  ...siteConfig.projects
+    .filter((p) => p.section === "Products" && p.id !== "stoccoin" && !featuredProducts.includes(p.id))
+    .map((p) => p.id),
+];
+
 export const projectCollections: ProjectCollection[] =
   projectCategories.flatMap((category) => {
     let groups: PreviewGroup[];
@@ -134,7 +142,7 @@ export const projectCollections: ProjectCollection[] =
               {
                 id: "products",
                 title: "Products",
-                ids: ["agentpostmortem", "signalizeai", "aashinyra"],
+                ids: productIds,
               },
               {
                 id: "apps",
@@ -143,9 +151,7 @@ export const projectCollections: ProjectCollection[] =
                   .filter(
                     (p) =>
                       ![
-                        "agentpostmortem",
-                        "signalizeai",
-                        "aashinyra",
+                        ...productIds,
                         "stoccoin",
                         "pagefold",
                         "stowlane",
