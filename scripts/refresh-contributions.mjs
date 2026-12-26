@@ -15,16 +15,14 @@ async function read(path) {
   return response.text();
 }
 
-async function write(path, body, type) {
-  const { CLOUDFLARE_ACCOUNT_ID: account, CLOUDFLARE_API_TOKEN: token } = process.env;
-  assert.ok(account && token, "Missing R2 credentials");
-  const url = `https://api.cloudflare.com/client/v4/accounts/${account}/r2/buckets/royalpinto007-assets/objects/${path}`;
-  const response = await fetch(url, {
-    method: "PUT",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": type },
-    body,
-  });
-  assert.ok(response.ok, `Upload failed for ${path}: ${response.status}`);
+function write(path, body, type) {
+  const endpoint = process.env.R2_ENDPOINT;
+  assert.ok(endpoint && /^https:\/\/[a-f0-9]{32}\.r2\.cloudflarestorage\.com$/.test(endpoint));
+  execFileSync("aws", [
+    "s3", "cp", "-", `s3://royalpinto007-assets/${path}`,
+    "--endpoint-url", endpoint, "--region", "auto",
+    "--content-type", type, "--cache-control", "no-cache", "--only-show-errors",
+  ], { input: body });
 }
 
 function calendar(year) {
@@ -79,9 +77,9 @@ for (let year = years[0].year; year <= current; year++) {
 }
 if (publish) {
   for (const {year, svg} of updates) {
-    await write(`wall${year}.svg`, svg, "image/svg+xml");
+    write(`wall${year}.svg`, svg, "image/svg+xml");
     assert.ok(await read(`wall${year}.svg?v=${today}`) === svg, "Calendar verification failed");
   }
-  await write(key, JSON.stringify({years}, null, 2)+"\n", "application/json");
+  write(key, JSON.stringify({years}, null, 2)+"\n", "application/json");
   assert.deepEqual(JSON.parse(await read(key)).years, years);
 }
