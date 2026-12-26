@@ -16,6 +16,8 @@ export function ProjectPreview({
   const hasSource = !!project.source && project.source !== project.href;
   const isGame = [
     "burn2026",
+    "thinice",
+    "onecork",
     "cyber-duckday",
     "bumblecrate",
     "megoblin",
