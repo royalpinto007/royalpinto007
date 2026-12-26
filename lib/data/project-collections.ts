@@ -265,21 +265,9 @@ export const projectCollections: ProjectCollection[] =
     );
     const overviewIds =
       category.id === "web3"
-        ? [
-            "delegate-inspector",
-            "txray",
-            "paylint",
-            "solana-authority-inspector",
-            "settled",
-            "hookview",
-          ]
+        ? ["delegate-inspector", "txray", "paylint"]
         : category.id === "open-source"
-          ? [
-              "dmd-contributions",
-              "d-errors-docs",
-              "dent-docs",
-              "drupal-chatbot",
-            ]
+          ? ["dmd-contributions", "d-errors-docs", "dent-docs"]
           : undefined;
     const overviewGroups = overviewIds
       ? [
@@ -307,11 +295,11 @@ export const projectCollections: ProjectCollection[] =
 const apps = projectCollections.find((c) => c.id === "apps")!;
 const entries = apps.groups.flatMap((group) => group.items);
 const picks = [
+  "superhit",
   "renderkit",
   "zaroor",
   "agentpostmortem",
-  "formgate",
-  "superhit",
+  "signalizeai",
   "reelwire",
 ].map((id) => {
   const item = entries.find((p) => p.id === id);
