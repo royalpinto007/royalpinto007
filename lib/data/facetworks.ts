@@ -5,7 +5,7 @@ export type FacetworksCollection = "designs" | "graphics";
 
 export const facetworksProjects = catalogue.map((project) => ({
   ...project,
-  url: `https://royalpinto007.com/facetworks/${project.collection}/${project.slug}/`,
+  url: `https://royalpinto007.com/facetworks/${project.slug}/`,
 }));
 
 export const facetworksCollections: Record<
