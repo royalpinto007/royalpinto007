@@ -1,0 +1,28 @@
+name: Weekly GitHub calendar
+on:
+  schedule:
+    - cron: "0 1 * * 1" # Monday 06:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-calendar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'royalpinto007/royalpinto007' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Refresh calendar and totals
+        run: node scripts/refresh-contributions.mjs --publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
