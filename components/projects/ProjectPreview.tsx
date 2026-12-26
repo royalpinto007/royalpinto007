@@ -8,9 +8,11 @@ import type { PreviewProject } from "@/lib/data/project-collections";
 export function ProjectPreview({
   project,
   detailed = false,
+  featured = false,
 }: {
   project: PreviewProject;
   detailed?: boolean;
+  featured?: boolean;
 }) {
   const Heading = detailed ? "h3" : "h4";
   const hasSource = !!project.source && project.source !== project.href;
@@ -110,7 +112,7 @@ export function ProjectPreview({
     <article
       className="project-preview"
       data-project-id={project.id}
-      id={`project-${project.id}`}
+      id={`${featured ? "featured" : "project"}-${project.id}`}
     >
       {project.href ? (
         <a

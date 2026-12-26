@@ -19,8 +19,7 @@ const systems = new Set([
   "drupal-chatbot",
 ]);
 export const collectionAliases: Record<string, ProjectCategory> = {
-  "productivity-apps": "apps",
-  products: "apps",
+  "productivity-apps": "utilities",
   "editor-tools": "apps",
   "browser-extensions": "apps",
   "d-language": "open-source",

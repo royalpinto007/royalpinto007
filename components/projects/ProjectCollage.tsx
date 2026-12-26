@@ -45,7 +45,12 @@ export function ProjectCollage({
       </header>
       <div className="collage-screens">
         {items.map((project) => (
-          <ProjectPreview key={project.id} project={project} detailed={full} />
+          <ProjectPreview
+            key={project.id}
+            project={project}
+            detailed={full}
+            featured={!full && group.id === "featured"}
+          />
         ))}
       </div>
       {!full && group.items.length > items.length && (

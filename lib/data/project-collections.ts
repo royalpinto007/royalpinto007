@@ -10,8 +10,10 @@ import { facetworksGroups } from "./facetworks-groups";
 import tools from "@/content/agentpostmortem.json";
 import projectPreviews from "@/content/project-previews.json";
 const workImages = new Set(workImageIds);
-const previews: Record<string, { image: string; kind: string; trailer?: string }> =
-  projectPreviews;
+const previews: Record<
+  string,
+  { image: string; kind: string; trailer?: string }
+> = projectPreviews;
 
 export type PreviewProject = {
   id: string;
@@ -46,12 +48,59 @@ export type ProjectCollection = {
 const destination = (url: string | undefined) =>
   url && url !== "#" ? url : undefined;
 
-const featuredProducts = ["agentpostmortem", "signalizeai", "aashinyra"];
-const productIds = [
-  ...featuredProducts,
-  ...siteConfig.projects
-    .filter((p) => p.section === "Products" && p.id !== "stoccoin" && !featuredProducts.includes(p.id))
-    .map((p) => p.id),
+const appSections = [
+  {
+    id: "products",
+    title: "Products & SaaS",
+    description:
+      "Tools for testing AI agents, running campaigns and building websites.",
+    ids: [
+      "agentpostmortem",
+      "renderkit",
+      "formgate",
+      "signalizeai",
+      "beforefriday",
+      "onelastchange",
+      "kahanse",
+    ],
+  },
+  {
+    id: "consumer-apps",
+    title: "Consumer apps",
+    description:
+      "Make an invitation, find a deal or take control of your personal data.",
+    ids: [
+      "zaroor",
+      "superhit",
+      "aashinyra",
+      "aniwrapped",
+      "baapkadata",
+      "raise",
+    ],
+  },
+  {
+    id: "creative-social",
+    title: "Creative & social",
+    description:
+      "Edit a video, show how a product works or turn a crowd into players.",
+    ids: ["reelwire", "shor", "dikhao", "finishtape", "apnigali"],
+  },
+  {
+    id: "utilities",
+    title: "Utilities & productivity",
+    description:
+      "Offline messaging, personal finance, planning and tools for keeping records.",
+    ids: [
+      "kabootar",
+      "boardeject",
+      "pennyrush",
+      "holdfast",
+      "tiny-day",
+      "agentday",
+      "water",
+      "stoccoin",
+    ],
+  },
 ];
 
 export const projectCollections: ProjectCollection[] =
@@ -97,9 +146,7 @@ export const projectCollections: ProjectCollection[] =
       }));
     } else {
       const items: PreviewProject[] = siteConfig.projects
-        .filter(
-          (p) => categoryFor(p) === category.id,
-        )
+        .filter((p) => categoryFor(p) === category.id)
         .sort((a, b) => {
           if (category.id !== "open-source") return 0;
           const order = [
@@ -138,38 +185,42 @@ export const projectCollections: ProjectCollection[] =
       if (!items.length) return [];
       const splits =
         category.id === "apps"
-          ? [
-              {
-                id: "products",
-                title: "Products",
-                ids: productIds,
-              },
-              {
-                id: "apps",
-                title: "Mobile, desktop & web apps",
-                ids: items
+          ? appSections.map((section, index) => ({
+              ...section,
+              // Keep new entries visible until they receive a curated position.
+              ids: [
+                ...section.ids,
+                ...items
                   .filter(
-                    (p) =>
-                      ![...productIds, "stoccoin", "water"].includes(p.id),
+                    (item) =>
+                      !appSections.some((group) =>
+                        group.ids.includes(item.id),
+                      ) &&
+                      index ===
+                        (siteConfig.projects.find((p) => p.id === item.id)
+                          ?.section === "Products"
+                          ? 0
+                          : 3),
                   )
-                  .map((p) => p.id),
-              },
-              { id: "for-fun", title: "For fun & learning", ids: ["water", "stoccoin"] },
-            ]
+                  .map((item) => item.id),
+              ],
+            }))
           : category.id === "open-source"
             ? [
                 {
                   id: "contributions",
                   title: "Contributions & modules",
-                  ids: ["dmd-contributions", "d-errors-docs", "dent-docs", "drupal-chatbot"],
+                  ids: [
+                    "dmd-contributions",
+                    "d-errors-docs",
+                    "dent-docs",
+                    "drupal-chatbot",
+                  ],
                 },
                 {
                   id: "d-language",
                   title: "D Language",
-                  ids: [
-                    "d-simple-server",
-                    "phobos-nogc-checker",
-                  ],
+                  ids: ["d-simple-server", "phobos-nogc-checker"],
                 },
               ]
             : category.id === "web3"
@@ -213,26 +264,23 @@ export const projectCollections: ProjectCollection[] =
       0,
     );
     const overviewIds =
-      category.id === "apps"
+      category.id === "web3"
         ? [
-            "agentpostmortem",
-            "boardeject",
-            "signalizeai",
-            "kabootar",
-            "aashinyra",
+            "delegate-inspector",
+            "txray",
+            "paylint",
+            "solana-authority-inspector",
+            "settled",
+            "hookview",
           ]
-        : category.id === "web3"
+        : category.id === "open-source"
           ? [
-              "delegate-inspector",
-              "txray",
-              "paylint",
-              "solana-authority-inspector",
-              "settled",
-              "hookview",
+              "dmd-contributions",
+              "d-errors-docs",
+              "dent-docs",
+              "drupal-chatbot",
             ]
-          : category.id === "open-source"
-            ? ["dmd-contributions", "d-errors-docs", "dent-docs"]
-            : undefined;
+          : undefined;
     const overviewGroups = overviewIds
       ? [
           {
@@ -248,15 +296,83 @@ export const projectCollections: ProjectCollection[] =
                   throw new Error(`Missing ${category.id} highlight: ${id}`);
                 return item;
               }),
-              // Apps opens the rest in place ("Show more"), after the highlights.
-              ...(category.id === "apps"
-                ? groups
-                    .flatMap((group) => group.items)
-                    .filter((p) => !overviewIds.includes(p.id))
-                : []),
             ],
           },
         ]
       : undefined;
     return [{ ...category, href, external, groups, overviewGroups, count }];
   });
+
+// Keep the combined Apps route for bookmarks and the home page.
+const apps = projectCollections.find((c) => c.id === "apps")!;
+const entries = apps.groups.flatMap((group) => group.items);
+const picks = [
+  "renderkit",
+  "zaroor",
+  "agentpostmortem",
+  "formgate",
+  "superhit",
+  "reelwire",
+].map((id) => {
+  const item = entries.find((p) => p.id === id);
+  if (!item) throw new Error(`Missing featured project: ${id}`);
+  return item;
+});
+
+export const directory: ProjectCollection[] = [
+  {
+    id: "featured",
+    title: "Featured projects",
+    description: "Six picks from across the collection.",
+    href: "/projects/featured",
+    external: false,
+    count: picks.length,
+    groups: [
+      {
+        id: "featured",
+        title: "Featured projects",
+        href: "/projects/featured",
+        items: picks,
+      },
+    ],
+  },
+  ...appSections.map(({ id, title, description }) => {
+    const group = apps.groups.find((g) => g.id === id)!;
+    const href = `/projects/${id}`;
+    return {
+      id,
+      title,
+      description,
+      href,
+      external: false,
+      count: group.items.length,
+      groups: [{ ...group, href }],
+    };
+  }),
+  ...projectCollections
+    .filter((c) => c.id !== "apps")
+    .map((c) => {
+      if (c.id === "games")
+        return {
+          ...c,
+          description:
+            "Arcade challenges, racing and board games to play together.",
+        };
+      if (c.id === "websites") return { ...c, title: "Web design" };
+      if (c.id === "resources") return { ...c, title: "Developer skills" };
+      return c;
+    })
+    .sort((a, b) => {
+      const order = [
+        "games",
+        "open-source",
+        "web3",
+        "websites",
+        "experiments",
+        "resources",
+      ];
+      return order.indexOf(a.id) - order.indexOf(b.id);
+    }),
+];
+
+export const collectionPages = [apps, ...directory.filter((c) => !c.external)];

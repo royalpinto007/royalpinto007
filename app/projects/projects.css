@@ -431,7 +431,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.projects-page .chapter-apps .collage-screens {
+.projects-page .chapter-featured .collage-screens {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: clamp(18px, 3vw, 38px);
   gap: 32px;
@@ -451,13 +451,13 @@
 .projects-page .chapter-resources .project-preview-caption h4 {
   font-size: clamp(23px, calc(2.3 * var(--type-vw)), 32px);
 }
-.projects-page .chapter-apps .project-window {
+.projects-page .chapter-featured .project-window {
   transform: none;
 }
-.projects-page .chapter-apps .project-preview-caption h4 {
+.projects-page .chapter-featured .project-preview-caption h4 {
   font-size: clamp(23px, calc(2.3 * var(--type-vw)), 32px);
 }
-.projects-page .chapter-apps .project-window-image {
+.projects-page .chapter-featured .project-window-image {
   aspect-ratio: 16/10;
 }
 .projects-page .collection-page-heading {
@@ -492,7 +492,7 @@
   .projects-page .collection-all {
     font-size: 15px;
   }
-  .projects-page .chapter-apps .collage-screens,
+  .projects-page .chapter-featured .collage-screens,
   .projects-page .chapter-resources .collage-screens {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
