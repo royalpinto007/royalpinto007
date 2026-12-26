@@ -97,8 +97,6 @@ const appSections = [
       "holdfast",
       "tiny-day",
       "agentday",
-      "water",
-      "stoccoin",
     ],
   },
 ];
