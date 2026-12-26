@@ -189,7 +189,7 @@ export function ContributionCalendar({
         </a>
       </div>
       <div className="contribution-calendar">
-        <ContributionWall key={year} year={year} />
+        <ContributionWall key={`${year}-${total}`} year={year} total={total} />
         <div className="contribution-legend">
           <span>
             Every square is a day on GitHub.

@@ -76,10 +76,10 @@ for (let year = years[0].year; year <= current; year++) {
   else years.unshift({year,total:update.total});
 }
 if (publish) {
-  for (const {year, svg} of updates) {
+  for (const {year, total, svg} of updates) {
     write(`wall${year}.svg`, svg, "image/svg+xml");
-    assert.ok(await read(`wall${year}.svg?v=${today}`) === svg, "Calendar verification failed");
+    assert.ok(await read(`wall${year}.svg?v=${total}`) === svg, "Calendar verification failed");
   }
   write(key, JSON.stringify({years}, null, 2)+"\n", "application/json");
-  assert.deepEqual(JSON.parse(await read(key)).years, years);
+  assert.deepEqual(JSON.parse(await read(`${key}?v=${years[0].total}`)).years, years);
 }

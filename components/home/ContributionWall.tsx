@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Keep the calendar out of the initial HTML and load its unchanged SVG near view. */
-export function ContributionWall({ year }: { year: number }) {
+export function ContributionWall({ year, total }: { year: number; total: number }) {
+  const url = `https://assets.royalpinto007.com/wall${year}.svg?v=${total}`;
   const host = useRef<HTMLDivElement>(null);
   const [svg, setSvg] = useState("");
   const [moreLeft, setMoreLeft] = useState(false);
@@ -40,7 +41,7 @@ export function ContributionWall({ year }: { year: number }) {
       started = true;
       setFailed(false);
       try {
-        const response = await fetch(`https://assets.royalpinto007.com/wall${year}.svg`, { signal: abort.signal, cache: "no-store" });
+        const response = await fetch(url, { signal: abort.signal, cache: "no-store" });
         if (!response.ok) throw new Error("Calendar unavailable");
         const body = await response.text();
         if (!body.startsWith("<svg") || !body.includes('class="wall-svg"'))
@@ -64,7 +65,7 @@ export function ContributionWall({ year }: { year: number }) {
       observer.disconnect();
       abort.abort();
     };
-  }, [attempt, year]);
+  }, [attempt, url]);
   // open on the latest months; earlier ones are a swipe to the left
   useEffect(() => {
     const element = host.current;
@@ -102,20 +103,20 @@ export function ContributionWall({ year }: { year: number }) {
               Try again
             </button>
           )}
-          <a className="calendar-status" href={`https://assets.royalpinto007.com/wall${year}.svg`}>
+          <a className="calendar-status" href={url}>
             View the contribution calendar ↗
           </a>
         </div>
       )}
       <noscript>
         <a
-          href={`https://assets.royalpinto007.com/wall${year}.svg`}
+          href={url}
           aria-label="Open the contribution calendar with daily dates and counts"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="calendar-static"
-            src={`https://assets.royalpinto007.com/wall${year}.svg`}
+            src={url}
             alt={`Royal Simpson Pinto’s ${year} GitHub contribution calendar. Open the linked SVG for dates and daily counts.`}
             width="662"
             height="119"
