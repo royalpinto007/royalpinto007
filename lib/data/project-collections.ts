@@ -71,12 +71,12 @@ const appSections = [
       "Book a haircut, make an invitation or take control of your personal data.",
     ids: [
       "cutkaro",
-      "zaroor",
+      "raise",
       "superhit",
       "aashinyra",
       "aniwrapped",
       "baapkadata",
-      "raise",
+      "zaroor",
     ],
   },
   {
