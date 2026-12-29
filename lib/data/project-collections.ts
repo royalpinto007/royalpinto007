@@ -90,8 +90,9 @@ const appSections = [
     id: "utilities",
     title: "Utilities & productivity",
     description:
-      "Offline messaging, personal finance, planning and tools for keeping records.",
+      "File sharing, offline messaging, personal finance and everyday planning.",
     ids: [
+      "offcable",
       "kabootar",
       "boardeject",
       "pennyrush",

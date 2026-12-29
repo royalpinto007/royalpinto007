@@ -578,3 +578,9 @@
   object-position: center;
   background: #1745e8;
 }
+
+[data-project-id="offcable"] .project-window-image img {
+  object-fit: contain;
+  object-position: center;
+  background: #090c10;
+}
