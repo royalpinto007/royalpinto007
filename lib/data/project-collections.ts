@@ -296,11 +296,11 @@ const apps = projectCollections.find((c) => c.id === "apps")!;
 const entries = apps.groups.flatMap((group) => group.items);
 const picks = [
   "superhit",
-  "renderkit",
+  "offcable",
   "cutkaro",
-  "agentpostmortem",
+  "renderkit",
   "signalizeai",
-  "reelwire",
+  "agentpostmortem",
 ].map((id) => {
   const item = entries.find((p) => p.id === id);
   if (!item) throw new Error(`Missing featured project: ${id}`);
