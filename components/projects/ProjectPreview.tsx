@@ -135,7 +135,7 @@ export function ProjectPreview({
               target="_blank"
               rel="noopener"
             >
-              Read the case study <ArrowRight size={15} aria-hidden="true" />
+              <span><span className="case-study-prefix">Read the </span>case study</span> <ArrowRight size={15} aria-hidden="true" />
             </Link>
           )}
           {detailed && hasSource && (

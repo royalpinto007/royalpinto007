@@ -93,6 +93,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .project-preview {
+  container-type: inline-size;
   min-width: 0;
   scroll-margin-top: 110px;
 }
@@ -513,15 +514,40 @@
   background: #862752;
   color: #fff;
 }
-@media (max-width: 560px) {
+.project-card-actions {
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.project-case-study,
+.project-card-source {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 400px) {
   .project-preview:has(> .project-card-actions) .project-preview-caption {
     padding-right: 0;
   }
   .project-card-actions {
     grid-row: 2;
-    grid-column: 1;
+    grid-column: 1 / -1;
     justify-self: start;
     margin-top: 10px;
+  }
+}
+@container (max-width: 215px) {
+  .case-study-prefix {
+    display: none;
+  }
+  .project-case-study > span::first-letter {
+    text-transform: uppercase;
+  }
+  .project-case-study {
+    padding: 8px 10px;
+    font-size: 13px;
+    min-height: 40px;
+    justify-content: center;
   }
 }
 /* With a Source button too, the pair gets its own row under the name, before the description. */
