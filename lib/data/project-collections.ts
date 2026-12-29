@@ -68,8 +68,9 @@ const appSections = [
     id: "consumer-apps",
     title: "Consumer apps",
     description:
-      "Make an invitation, find a deal or take control of your personal data.",
+      "Book a haircut, make an invitation or take control of your personal data.",
     ids: [
+      "cutkaro",
       "zaroor",
       "superhit",
       "aashinyra",
@@ -295,7 +296,7 @@ const entries = apps.groups.flatMap((group) => group.items);
 const picks = [
   "superhit",
   "renderkit",
-  "zaroor",
+  "cutkaro",
   "agentpostmortem",
   "signalizeai",
   "reelwire",

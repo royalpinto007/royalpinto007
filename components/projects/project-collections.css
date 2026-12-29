@@ -572,3 +572,9 @@
   vertical-align: -1px;
 }
 
+/* Preserve both sides of the customer and barber preview in the 3:2 frame. */
+[data-project-id="cutkaro"] .project-window-image img {
+  object-fit: contain;
+  object-position: center;
+  background: #1745e8;
+}
