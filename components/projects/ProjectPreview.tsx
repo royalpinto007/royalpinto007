@@ -1,3 +1,4 @@
+import { Folder } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Code2, Gamepad2 } from "lucide-react";
@@ -64,6 +65,14 @@ export function ProjectPreview({
         >
           {project.image ? (
             <>
+              {project.id === "offcable" && (
+                <div className="offcable-files" aria-hidden="true">
+                  ‹　 Files　/　Android
+                  <div>{["Camera", "Music", "Downloads"].map((name) => (
+                    <span key={name}><Folder />{name}</span>
+                  ))}</div>
+                </div>
+              )}
               <Image
                 src={project.image}
                 alt=""

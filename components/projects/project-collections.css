@@ -579,8 +579,41 @@
   background: #1745e8;
 }
 
-[data-project-id="offcable"] .project-window-image img {
-  object-fit: contain;
-  object-position: center;
-  background: #090c10;
+[data-project-id="offcable"] .project-window-image {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 80% 90%, #ffcfab, transparent 65%), linear-gradient(145deg,#5466ce,#b8c4ff 60%,#f8b8cf);
 }
+[data-project-id="offcable"] .project-window-image img {
+  position: absolute;
+  z-index: 1;
+  right: 6%;
+  top: 8%;
+  width: 35%;
+  height: auto;
+  border: 1cqw solid #161932;
+  border-radius: 5cqw;
+  box-shadow: 0 3cqw 6cqw #17184255;
+}
+.offcable-files {
+  position: absolute;
+  left: 5%;
+  top: 20%;
+  width: 65%;
+  padding: 3cqw 10cqw 5cqw 3cqw;
+  background: #fbfcff;
+  border-radius: 3cqw;
+  box-shadow: 0 3cqw 6cqw #17184240;
+  color: #17203a;
+  font: 650 3.4cqw/1.4 system-ui;
+}
+.offcable-files div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4cqw;
+  border-top: 1px solid #dfe4ed;
+  padding-top: 4cqw;
+  font-size: 2.6cqw;
+}
+.offcable-files span { display: grid; justify-items: center; gap: 1cqw; }
+.offcable-files svg { width: 12cqw; height: 11cqw; fill: #72baff; color: #368ce3; }
